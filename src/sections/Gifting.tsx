@@ -124,7 +124,7 @@ export default function Gifting() {
 
           {/* Content */}
           <div ref={contentRef} className="lg:pl-8">
-            <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-espresso leading-tight mb-4">
+            <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-[#c42d43] leading-tight mb-4">
               Make it personal
             </h2>
             <p className="font-sans text-taupe leading-relaxed mb-8">
@@ -145,7 +145,7 @@ export default function Gifting() {
                       <div className="w-10 h-10 rounded-full bg-coral/10 flex items-center justify-center">
                         <Icon className="w-5 h-5 text-coral" />
                       </div>
-                      <span className="font-sans text-espresso">
+                      <span className="font-sans text-[#c42d43]">
                         {addon.name}
                       </span>
                     </div>

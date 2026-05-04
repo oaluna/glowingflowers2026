@@ -1,48 +1,136 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { FiLock, FiCreditCard } from "react-icons/fi";
+import { loadStripe } from "@stripe/stripe-js";
+
+import {
+  Elements,
+  PaymentElement,
+  useStripe,
+  useElements,
+} from "@stripe/react-stripe-js";
+
+// Stripe Promise
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+
+// Reusable styles
+const inputStyles =
+  "w-full p-3 mt-2 bg-transparent text-brandEarth border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brandRose focus:border-transparent transition-all font-sans tracking-wide";
+const labelStyles =
+  "text-xs font-bold font-sans uppercase tracking-widest text-brandEarth/70 block mt-5";
+
+const CheckoutForm: React.FC<{ total: number }> = ({ total }) => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const navigate = useNavigate();
+  const { clearCart } = useCart();
+
+  const [nameOnCard, setNameOnCard] = useState("");
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!stripe || !elements) {
+      return; // Stripe.js has not yet loaded.
+    }
+
+    setIsProcessing(true);
+    setErrorMessage(null);
+
+    // Validate the payment form before confirming
+    const { error: submitError } = await elements.submit();
+    if (submitError) {
+      setErrorMessage(submitError.message ?? "An unexpected error occurred.");
+      setIsProcessing(false);
+      return;
+    }
+
+    const { error, paymentIntent } = await stripe.confirmPayment({
+      elements,
+      confirmParams: {
+        return_url: window.location.origin, // You can redirect to a custom success page here
+      },
+      redirect: "if_required", // Required for SPA functionality to avoid full page reloads if possible
+    });
+
+    if (error) {
+      setErrorMessage(error.message ?? "An unexpected error occurred.");
+      setIsProcessing(false);
+    } else if (paymentIntent?.status === "succeeded") {
+      alert(`Payment successful! Thank you for your order.`);
+      if (clearCart) clearCart();
+      navigate("/");
+    } else {
+      setErrorMessage(`Payment status: ${paymentIntent?.status ?? "unknown"}`);
+      setIsProcessing(false);
+      clearCart()
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label className={labelStyles}>
+        Name on Card
+        <input
+          type="text"
+          name="nameOnCard"
+          value={nameOnCard}
+          onChange={(e) => setNameOnCard(e.target.value)}
+          required
+          placeholder="Jane Doe"
+          className={inputStyles}
+        />
+      </label>
+
+      <label className={labelStyles}>
+        Payment Details
+        <div className="mt-4">
+          <PaymentElement />
+        </div>
+      </label>
+
+      {errorMessage && (
+        <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 text-sm font-sans rounded-lg text-center">
+          {errorMessage}
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={!stripe || isProcessing}
+        className="mt-10 w-full py-4 bg-brandEarth text-white font-sans text-sm font-semibold tracking-widest uppercase rounded-full hover:bg-brandRose transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {isProcessing ? "Processing..." : `Pay $${total.toFixed(2)}`}
+      </button>
+      <p className="text-center font-sans text-xs text-brandEarth/50 mt-4 tracking-wide">
+        Transactions are securely encrypted.
+      </p>
+    </form>
+  );
+};
 
 const Checkout: React.FC = () => {
-  const navigate = useNavigate();
-
-  const { items, clearCart, totalPrice } = useCart();
-
-  // Form state for payment details (simulated)
-  const [paymentData, setPaymentData] = useState({
-    nameOnCard: "",
-    cardNumber: "",
-    expiry: "",
-    cvc: "",
-  });
+  const { items, totalPrice } = useCart();
+  const [clientSecret, setClientSecret] = useState("");
 
   const subtotal = totalPrice;
   const tax = subtotal * 0.08; // Simulating an 8% tax rate
-  const total = subtotal + tax;
+  const total = Number((subtotal + tax).toFixed(2));
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setPaymentData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // In a real app, this is where you would connect to Stripe or PayPal!
-    alert(
-      `Payment successful! Thank you for your order, ${paymentData.nameOnCard}.`
-    );
-
-    // Empty the cart and send them back to the home page
-    if (clearCart) clearCart();
-    navigate("/");
-  };
-
-  // Reusing our elegant styling
-  const inputStyles =
-    "w-full p-3 mt-2 bg-transparent text-brandEarth border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brandRose focus:border-transparent transition-all font-sans tracking-wide";
-  const labelStyles =
-    "text-xs font-bold font-sans uppercase tracking-widest text-brandEarth/70 block mt-5";
+  useEffect(() => {
+    if (total > 0) {
+      fetch("http://localhost:4242/create-payment-intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: total }),
+      })
+        .then((res) => res.json())
+        .then((data) => setClientSecret(data.clientSecret));
+    }
+  }, [total]);
 
   // If they somehow get here with an empty cart, redirect them
   if (items.length === 0) {
@@ -122,80 +210,21 @@ const Checkout: React.FC = () => {
         </div>
 
         {/* Right Column: Payment Details */}
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+        <div className="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 h-full">
           <h3 className="flex items-center gap-2 text-xl font-bold text-brandEarth mb-6 border-b border-stone-100 pb-4">
             <FiCreditCard className="text-brandRose" />
             Payment Information
           </h3>
 
-          <form onSubmit={handleSubmit}>
-            <label className={labelStyles}>
-              Name on Card
-              <input
-                type="text"
-                name="nameOnCard"
-                value={paymentData.nameOnCard}
-                onChange={handleChange}
-                required
-                placeholder="Jane Doe"
-                className={inputStyles}
-              />
-            </label>
-
-            <label className={labelStyles}>
-              Card Number
-              <input
-                type="text"
-                name="cardNumber"
-                value={paymentData.cardNumber}
-                onChange={handleChange}
-                required
-                placeholder="0000 0000 0000 0000"
-                maxLength={19}
-                className={inputStyles}
-              />
-            </label>
-
-            <div className="flex gap-6">
-              <label className={`${labelStyles} flex-1`}>
-                Expiration Date
-                <input
-                  type="text"
-                  name="expiry"
-                  value={paymentData.expiry}
-                  onChange={handleChange}
-                  required
-                  placeholder="MM/YY"
-                  maxLength={5}
-                  className={inputStyles}
-                />
-              </label>
-
-              <label className={`${labelStyles} flex-1`}>
-                Security Code (CVC)
-                <input
-                  type="text"
-                  name="cvc"
-                  value={paymentData.cvc}
-                  onChange={handleChange}
-                  required
-                  placeholder="123"
-                  maxLength={4}
-                  className={inputStyles}
-                />
-              </label>
+          {clientSecret ? (
+            <Elements stripe={stripePromise}>
+              <CheckoutForm total={total} />
+            </Elements>
+          ) : (
+            <div className="text-center text-brandEarth/60 italic">
+              Loading payment form...
             </div>
-
-            <button
-              type="submit"
-              className="mt-10 w-full py-4 btn-primary font-sans text-sm font-semibold tracking-widest uppercase rounded-full hover:bg-brandRose transition-colors shadow-md"
-            >
-              Pay ${total.toFixed(2)}
-            </button>
-            <p className="text-center font-sans text-xs text-brandEarth/50 mt-4 tracking-wide">
-              Transactions are securely encrypted.
-            </p>
-          </form>
+          )}
         </div>
       </div>
     </div>

@@ -122,7 +122,7 @@ export default function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email address"
-                className="flex-1 px-5 py-3 rounded-full bg-white border border-espresso/10 font-sans text-sm text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-coral/50 transition-colors"
+                className="flex-1 px-5 py-3 rounded-full bg-white border border-espresso/10 font-sans text-sm text-[#c42d43] placeholder:text-taupe/50 focus:outline-none focus:border-coral/50 transition-colors"
                 required
               />
               <button
@@ -155,7 +155,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="text-center">
-          <p className="font-serif text-2xl text-espresso mb-2">
+          <p className="font-serif text-2xl text-[#c42d43] mb-2">
             Glowing Flowers
           </p>
           <p className="font-sans text-xs text-taupe">

@@ -18,7 +18,7 @@ export default function Navigation() {
   }, []);
 
   const navLinks = [
-    { name: "Shop", href: "/catalog" },
+    { name: "Shop", href: "/shop" },
     { name: "Booking", href: "/event-booking" },
     { name: "Build", href: "/custom-order" },
     { name: "Custom Order", href: "/custom-order" },
@@ -38,7 +38,7 @@ export default function Navigation() {
           {/* Logo */}
           <Link
             to="/"
-            className="font-serif text-2xl text-espresso tracking-tight"
+            className="font-serif text-2xl text-[#c42d43] tracking-tight"
           >
             <img
               src={logo}
@@ -52,7 +52,7 @@ export default function Navigation() {
               <Link
                 key={link.name}
                 to={link.href}
-                className="font-sans text-sm text-espresso/80 hover:text-coral transition-colors duration-300"
+                className="font-sans text-sm text-[#c42d43]/80 hover:text-coral transition-colors duration-300"
               >
                 {link.name}
               </Link>
@@ -62,14 +62,14 @@ export default function Navigation() {
           {/* Right Actions */}
           <div className="flex items-center gap-4">
             <button
-              className="p-2 text-espresso/80 hover:text-coral transition-colors duration-300"
+              className="p-2 text-[#c42d43]/80 hover:text-coral transition-colors duration-300"
               aria-label="Search"
             >
               <Search className="w-5 h-5" />
             </button>
             <button
               onClick={() => setIsCartOpen(true)}
-              className="p-2 text-espresso/80 hover:text-coral transition-colors duration-300 relative"
+              className="p-2 text-[#c42d43]/80 hover:text-coral transition-colors duration-300 relative"
               aria-label="Cart"
             >
               <ShoppingBag className="w-5 h-5" />
@@ -81,7 +81,7 @@ export default function Navigation() {
             </button>
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden p-2 text-espresso/80 hover:text-coral transition-colors duration-300"
+              className="lg:hidden p-2 text-[#c42d43]/80 hover:text-coral transition-colors duration-300"
               aria-label="Menu"
             >
               <Menu className="w-5 h-5" />
@@ -109,10 +109,10 @@ export default function Navigation() {
         >
           <div className="p-6">
             <div className="flex items-center justify-between mb-10">
-              <span className="font-serif text-xl text-espresso">Menu</span>
+              <span className="font-serif text-xl text-[#c42d43]">Menu</span>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 text-espresso/80 hover:text-coral transition-colors"
+                className="p-2 text-[#c42d43]/80 hover:text-coral transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -123,7 +123,7 @@ export default function Navigation() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="font-sans text-lg text-espresso hover:text-coral transition-colors"
+                  className="font-sans text-lg text-[#c42d43] hover:text-coral transition-colors"
                 >
                   {link.name}
                 </a>

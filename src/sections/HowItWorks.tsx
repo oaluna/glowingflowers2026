@@ -89,7 +89,7 @@ export default function HowItWorks() {
       <div className="section-padding">
         <h2
           ref={headlineRef}
-          className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-espresso leading-tight text-center mb-12 lg:mb-16"
+          className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-[#c42d43] leading-tight text-center mb-12 lg:mb-16"
         >
           How delivery works
         </h2>
@@ -111,7 +111,7 @@ export default function HowItWorks() {
                 <span className="font-serif text-5xl lg:text-6xl text-coral/30 mb-4 block">
                   {step.number}
                 </span>
-                <h3 className="font-serif text-2xl text-espresso mb-3">
+                <h3 className="font-serif text-2xl text-[#c42d43] mb-3">
                   {step.title}
                 </h3>
                 <p className="font-sans text-taupe leading-relaxed">

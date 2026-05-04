@@ -120,7 +120,7 @@ export default function CollectionSpotlight() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <p className="text-center font-sans text-sm mt-4 text-espresso font-medium z-10">{arrangements[0].name}</p> 
+            <p className="text-center font-sans text-sm mt-4 text-[#c42d43] font-medium z-10">{arrangements[0].name}</p> 
           </div>
 
           {/* Right Side */}
@@ -135,7 +135,7 @@ export default function CollectionSpotlight() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <p className="text-center font-sans text-sm mt-4 text-espresso font-medium z-10">{arrangements[1].name}</p> 
+              <p className="text-center font-sans text-sm mt-4 text-[#c42d43] font-medium z-10">{arrangements[1].name}</p> 
             </div>
 
             {/* Text Card */}
@@ -145,7 +145,7 @@ export default function CollectionSpotlight() {
             >
               <div ref={textContentRef} className="max-w-lg">
                 <span className="eyebrow mb-4 block text-coral font-bold uppercase tracking-widest text-xs">Collection Spotlight</span>
-                <h2 className="font-serif text-3xl lg:text-4xl text-espresso leading-tight mb-4">
+                <h2 className="font-serif text-3xl lg:text-4xl text-[#c42d43] leading-tight mb-4">
                   The Peony Season Edit
                 </h2>
                 <p className="font-sans text-taupe leading-relaxed mb-6">

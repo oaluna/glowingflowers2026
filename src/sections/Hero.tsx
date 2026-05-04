@@ -181,7 +181,7 @@ export default function Hero() {
           <h1 className="font-sans font-black text-base lg:text-4xl text-taupe-300 max-w-md mx-auto leading-relaxed">
             Botanical Artistry, Delivered Across the Bay.
           </h1>
-          <p className="font-sans font-medium lg:max-w-full lg:p-12 lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent">
+          <p className="text-espresso font-sans font-medium lg:max-w-full lg:p-12 lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent">
             From intimate moments to grand events, Glowing Flowers brings San Francisco’s freshest, most vibrant blooms directly to your door.
           </p>
 </div>

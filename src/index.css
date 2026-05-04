@@ -45,7 +45,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-blush-100 text-espresso font-sans antialiased;
+    @apply bg-blush-100 text-[#c42d43] font-sans antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   h1,
@@ -72,7 +72,7 @@
   }
 
   .btn-secondary {
-    @apply bg-transparent text-espresso px-8 py-3 rounded-full font-sans text-sm font-medium tracking-wide uppercase border-2 border-espresso/20 transition-all duration-300 hover:border-coral hover:text-coral hover:-translate-y-0.5;
+    @apply bg-transparent text-[#c42d43] px-8 py-3 rounded-full font-sans text-sm font-medium tracking-wide uppercase border-2 border-espresso/20 transition-all duration-300 hover:border-coral hover:text-coral hover:-translate-y-0.5;
   }
 
   .eyebrow {

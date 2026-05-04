@@ -113,7 +113,7 @@ export default function SeasonalFavorites() {
       <div className="section-padding">
         {/* Header */}
         <div ref={headerRef} className="text-center mb-12 lg:mb-16">
-          <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-espresso leading-tight mb-4">
+          <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-[#c42d43] leading-tight mb-4">
             Seasonal Favorites
           </h2>
           <p className="font-sans text-taupe leading-relaxed max-w-md mx-auto">
@@ -144,14 +144,14 @@ export default function SeasonalFavorites() {
                 {/* Quick Add Button */}
                 <button
                   onClick={() => addToCart(product)}
-                  className="quick-add absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm text-espresso px-4 py-2 rounded-full font-sans text-xs font-medium flex items-center gap-1 shadow-card hover:bg-coral hover:text-white transition-colors duration-300"
+                  className="quick-add absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm text-[#c42d43] px-4 py-2 rounded-full font-sans text-xs font-medium flex items-center gap-1 shadow-card hover:bg-coral hover:text-white transition-colors duration-300"
                 >
                   <Plus className="w-3 h-3" />
                   Add
                 </button>
               </div>
               <div className="text-center">
-                <h3 className="font-serif text-lg text-espresso mb-1">
+                <h3 className="font-serif text-lg text-[#c42d43] mb-1">
                   {product.name}
                 </h3>
                 <p className="font-sans text-sm text-taupe">

@@ -119,7 +119,7 @@ export default function CuratedPicks() {
         {/* Header */}
         <div ref={headerRef} className="mb-12 lg:mb-16 max-w-md">
           <span className="eyebrow mb-4 block">Curated Picks</span>
-          <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-espresso leading-tight mb-4">
+          <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-[#c42d43] leading-tight mb-4">
             This week&apos;s freshest stems
           </h2>
           <p className="font-sans text-taupe leading-relaxed">
@@ -142,14 +142,14 @@ export default function CuratedPicks() {
                 {/* Quick Add Button */}
                 <button
                   onClick={() => addToCart(product)}
-                  className="quick-add absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm text-espresso px-6 py-3 rounded-full font-sans text-sm font-medium flex items-center gap-2 shadow-card hover:bg-coral hover:text-white transition-colors duration-300"
+                  className="quick-add absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm text-[#c42d43] px-6 py-3 rounded-full font-sans text-sm font-medium flex items-center gap-2 shadow-card hover:bg-coral hover:text-white transition-colors duration-300"
                 >
                   <Plus className="w-4 h-4" />
                   Quick Add
                 </button>
               </div>
               <div className="text-center">
-                <h3 className="font-serif text-xl text-espresso mb-1">
+                <h3 className="font-serif text-xl text-[#c42d43] mb-1">
                   {product.name}
                 </h3>
                 <p className="font-sans text-sm text-taupe mb-2">

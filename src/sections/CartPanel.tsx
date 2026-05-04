@@ -38,13 +38,13 @@ export default function CartPanel() {
           <div className="flex items-center justify-between p-6 border-b border-espresso/10">
             <div className="flex items-center gap-3">
               <ShoppingBag className="w-5 h-5 text-coral" />
-              <h2 className="font-serif text-xl text-espresso">
+              <h2 className="font-serif text-xl text-[#c42d43]">
                 Your Cart ({totalItems})
               </h2>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
-              className="p-2 text-espresso/60 hover:text-coral transition-colors"
+              className="p-2 text-[#c42d43]/60 hover:text-coral transition-colors"
               aria-label="Close cart"
             >
               <X className="w-5 h-5" />
@@ -55,8 +55,8 @@ export default function CartPanel() {
           <div className="flex-1 overflow-y-auto p-6">
             {items.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center">
-                <ShoppingBag className="w-16 h-16 text-espresso/20 mb-4" />
-                <p className="font-serif text-xl text-espresso mb-2">
+                <ShoppingBag className="w-16 h-16 text-[#c42d43]/20 mb-4" />
+                <p className="font-serif text-xl text-[#c42d43] mb-2">
                   Your cart is empty
                 </p>
                 <p className="font-sans text-sm text-taupe mb-6">
@@ -87,7 +87,7 @@ export default function CartPanel() {
 
                     {/* Details */}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-serif text-base text-espresso truncate">
+                      <h3 className="font-serif text-base text-[#c42d43] truncate">
                         {item.name}
                       </h3>
                       <p className="font-sans text-sm text-taupe mb-2">
@@ -101,18 +101,18 @@ export default function CartPanel() {
                             onClick={() =>
                               updateQuantity(item.id, item.quantity - 1)
                             }
-                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-espresso hover:bg-coral hover:text-white transition-colors"
+                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-[#c42d43] hover:bg-coral hover:text-white transition-colors"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="font-sans text-sm text-espresso w-6 text-center">
+                          <span className="font-sans text-sm text-[#c42d43] w-6 text-center">
                             {item.quantity}
                           </span>
                           <button
                             onClick={() =>
                               updateQuantity(item.id, item.quantity + 1)
                             }
-                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-espresso hover:bg-coral hover:text-white transition-colors"
+                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-[#c42d43] hover:bg-coral hover:text-white transition-colors"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -138,7 +138,7 @@ export default function CartPanel() {
             <div className="p-6 border-t border-espresso/10 bg-blush-100">
               <div className="flex items-center justify-between mb-4">
                 <span className="font-sans text-taupe">Subtotal</span>
-                <span className="font-serif text-xl text-espresso">
+                <span className="font-serif text-xl text-[#c42d43]">
                   ${totalPrice.toFixed(2)}
                 </span>
               </div>

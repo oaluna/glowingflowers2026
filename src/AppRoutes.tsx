@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import HomePage from "@/components/HomePage";
+import Shop from "@/components/Shop";
 import Cart from "@/components/Cart"
 import Catalog from "@/components/Catalog"
 import Checkout from "@/components/Checkout"
@@ -13,6 +14,7 @@ export default function AppRoutes() {
         <Routes>
             {/* Define your routes here */}
             <Route path="/" element={<HomePage />} />
+            <Route path="/shop" element={<Shop />} />
             <Route path="/login" element={<Login />} />
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/cart" element={<Cart />} />

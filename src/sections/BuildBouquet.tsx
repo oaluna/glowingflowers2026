@@ -106,7 +106,7 @@
 //           {/* Controls */}
 //           <div ref={controlsRef} className="order-1 lg:order-2 lg:pl-8">
 //             <span className="eyebrow mb-4 block">Build Your Bouquet</span>
-//             <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-espresso leading-tight mb-4">
+//             <h2 className="font-serif text-4xl lg:text-[clamp(34px,4.2vw,56px)] text-[#c42d43] leading-tight mb-4">
 //               Design a bouquet in 30 seconds
 //             </h2>
 //             <p className="font-sans text-taupe leading-relaxed mb-8">
@@ -116,7 +116,7 @@
 
 //             {/* Size Selection */}
 //             <div className="mb-8">
-//               <label className="font-sans text-sm font-medium text-espresso mb-3 block">
+//               <label className="font-sans text-sm font-medium text-[#c42d43] mb-3 block">
 //                 Size
 //               </label>
 //               <div className="flex flex-wrap gap-3">
@@ -127,7 +127,7 @@
 //                     className={`px-6 py-3 rounded-full font-sans text-sm font-medium transition-all duration-300 ${
 //                       selectedSize === size.id
 //                         ? "bg-coral text-white shadow-md"
-//                         : "bg-white text-espresso border border-espresso/10 hover:border-coral/50"
+//                         : "bg-white text-[#c42d43] border border-espresso/10 hover:border-coral/50"
 //                     } active:scale-[0.98]`}
 //                   >
 //                     {size.name}
@@ -138,7 +138,7 @@
 
 //             {/* Palette Selection */}
 //             <div className="mb-8">
-//               <label className="font-sans text-sm font-medium text-espresso mb-3 block">
+//               <label className="font-sans text-sm font-medium text-[#c42d43] mb-3 block">
 //                 Palette
 //               </label>
 //               <div className="flex flex-wrap gap-3">
@@ -148,8 +148,8 @@
 //                     onClick={() => setSelectedPalette(palette.id)}
 //                     className={`flex items-center gap-2 px-4 py-3 rounded-full font-sans text-sm font-medium transition-all duration-300 ${
 //                       selectedPalette === palette.id
-//                         ? "bg-white text-espresso shadow-md ring-2 ring-coral"
-//                         : "bg-white text-espresso border border-espresso/10 hover:border-coral/50"
+//                         ? "bg-white text-[#c42d43] shadow-md ring-2 ring-coral"
+//                         : "bg-white text-[#c42d43] border border-espresso/10 hover:border-coral/50"
 //                     } active:scale-[0.98]`}
 //                   >
 //                     <span
@@ -172,7 +172,7 @@
 //             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
 //               <div>
 //                 <span className="font-sans text-sm text-taupe">From</span>
-//                 <p className="font-serif text-2xl text-espresso">
+//                 <p className="font-serif text-2xl text-[#c42d43]">
 //                   $ {currentPrice}
 //                 </p>
 //               </div>

@@ -126,15 +126,15 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(43,31,27,0.03)_100%)]" />
 
       {/* Content Container */}
-      <div className="relative w-full h-full flex items-center justify-center">
+      <div className="w-full h-full flex flex-row items-center justify-between px-6 lg:px-12">
         {/* Left Floating Pill */}
         <div
           ref={leftPillRef}
-          className="absolute left-[16vw] lg:left-[6vw] top-1/2 -translate-y-1/2 w-[24vw] lg:w-[22vw] h-[56vh] lg:h-[72vh] z-10"
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-[24vw] lg:w-[22vw] h-[56vh] lg:h-[72vh] z-10"
         >
-          <div className="pill-image w-full h-full shadow-pill">
+          <div className="pill-image w-[30vw] h-full shadow-pill">
             <img
-              src="/images/hero_left_stems.jpg"
+              src="https://ik.imagekit.io/glowingflowers/left-side.jpeg?updatedAt=1780349423495"
               alt="Tall stems arrangement"
               className="w-full h-full object-cover"
             />
@@ -144,7 +144,7 @@ export default function Hero() {
         {/* Center Hero Pill */}
         <div
           ref={centerPillRef}
-          className="absolute left-1/2 top-[52vh] -translate-x-1/2 -translate-y-1/2 w-[60vw] lg:w-[34vw] h-[55vh] lg:h-[78vh] z-0"
+          className="absolute left-1/2 top-[52vh] -translate-x-1/2 -translate-y-1/2 w-[60vw] lg:w-[30vw] h-[55vh] lg:h-[78vh] z-0"
         >
           <div className="pill-image w-full h-full shadow-pill">
             <img
@@ -158,11 +158,11 @@ export default function Hero() {
         {/* Right Floating Pill */}
         <div
           ref={rightPillRef}
-          className="absolute right-[16vw] lg:right-[6vw] top-1/2 -translate-y-1/2 w-[24vw] lg:w-[22vw] h-[56vh] lg:h-[72vh] z-10"
+          className="absolute right-[10%] top-1/2 -translate-y-1/2 w-[24vw] lg:w-[22vw] h-[56vh] lg:h-[72vh] z-10"
         >
-          <div className="pill-image w-full h-full shadow-pill">
+          <div className="pill-image w-[30vw] h-full shadow-pill">
             <img
-              src="/images/hero_right_detail.jpg"
+              src="https://ik.imagekit.io/glowingflowers/right-side.jpeg?updatedAt=1780349423514"
               alt="Flower detail"
               className="w-full h-full object-cover"
             />
@@ -176,7 +176,7 @@ export default function Hero() {
         >
           <img
             src={logo}
-            className="w-72 h-auto mx-auto lg:w-full lg:p-12 lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent"
+            className="w-72 h-auto mx-auto lg:w-full lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent"
           />
           <h1 className="font-sans font-black text-base lg:text-4xl text-taupe-300 max-w-md mx-auto leading-relaxed">
             Botanical Artistry, Delivered Across the Bay.

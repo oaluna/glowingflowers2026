@@ -68,6 +68,8 @@ export default function Shop() {
     }).format(price);
   };
 
+
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-blush-100 text-[#c42d43]/60 italic">
@@ -94,7 +96,7 @@ export default function Shop() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-12 bg-white p-4 rounded-2xl shadow-sm border border-stone-100">
           
           {/* Search Input */}
-          <div className="relative w-full md:w-96">
+          <div className="relative w-full md:w-96 lg:w-full">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400" />
             <input
               type="text"
@@ -140,9 +142,9 @@ export default function Shop() {
     {/* Quick Add Button stays OUTSIDE the link so it doesn't navigate when clicked */}
     <button
       onClick={() => addToCart(product)}
-      className="quick-add ..."
+      className="quick-add absolute top-3 right-3 bg-coral text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
     >
-      <Plus className="w-4 h-4" />
+      <Plus className="w-4 h-4 bg-coral text-white" />
       Quick Add
     </button>
     

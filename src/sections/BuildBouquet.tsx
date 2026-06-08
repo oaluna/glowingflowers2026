@@ -9,9 +9,9 @@ import { Description } from '@radix-ui/react-dialog';
 gsap.registerPlugin(ScrollTrigger);
 
 const sizes: { id: BouquetSize; name: string; price: number }[] = [
-  { id: 'small', name: 'Small', price: 320000 },
-  { id: 'medium', name: 'Medium', price: 480000 },
-  { id: 'large', name: 'Large', price: 650000 },
+  { id: 'small', name: 'Small', price: 120 },
+  { id: 'medium', name: 'Medium', price: 140 },
+  { id: 'large', name: 'Large', price: 160 },
 ];
 
 const palettes: { id: BouquetPalette; name: string; color: string }[] = [
@@ -20,6 +20,18 @@ const palettes: { id: BouquetPalette; name: string; color: string }[] = [
   { id: 'cream', name: 'Cream', color: '#F5F0E8' },
   { id: 'mixed', name: 'Mixed', color: 'linear-gradient(135deg, #F0A5A9 0%, #F5C4A1 50%, #F5F0E8 100%)' },
 ];
+
+function ProductDescription ({ product }: { product: any }) {
+  return (
+    <div>
+      <div>
+        <img src={product.imgUrl} alt={product.name} className="w-full h-64 object-cover rounded-lg mb-6" />
+        <h3 className="font-serif text-2xl text-espresso mb-2">{product.name}</h3>
+        <p className="font-sans text-taupe leading-relaxed mb-4">{product.description}</p>
+      </div>
+  </div>
+  )
+}
 
 export default function BuildBouquet() {
   const [selectedSize, setSelectedSize] = useState<BouquetSize>('small');
@@ -90,9 +102,9 @@ export default function BuildBouquet() {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('vi-VN', {
+    return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'VND',
+      currency: 'USD',
       minimumFractionDigits: 0,
     }).format(price);
   };

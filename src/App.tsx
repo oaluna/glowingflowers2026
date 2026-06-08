@@ -91,8 +91,8 @@ function HomePage() {
         <SeasonalFavorites />
         <Gifting />
         <Footer />
-      </main>
       <CartPanel />
+      </main>
     </>
   );
 }

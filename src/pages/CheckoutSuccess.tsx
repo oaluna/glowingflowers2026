@@ -124,7 +124,7 @@ export default function CheckoutSuccess() {
                 <div className="pb-4 border-b border-espresso/10">
                   <span className="font-sans text-sm text-taupe block mb-2">Items</span>
                   <div className="space-y-2">
-                    {sessionData.line_items.data.map((item, idx) => (
+                    {sessionData.line_items.data.map((item: any, idx: number) => (
                       <div key={idx} className="flex justify-between">
                         <span className="font-sans text-sm text-espresso">
                           {item.description || 'Item'}

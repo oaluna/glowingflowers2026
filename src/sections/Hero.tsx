@@ -176,13 +176,27 @@ export default function Hero() {
         >
           <img
             src={logo}
-            className="w-72 h-auto mx-auto lg:w-full lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent"
+            className="w-72 h-auto mx-auto lg:w-96 lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent"
           />
-          <h1 className="font-sans font-black text-base lg:text-4xl text-taupe-300 max-w-md mx-auto leading-relaxed">
-            Botanical Artistry, Delivered Across the Bay.
+          <h1 className="font-serif text-6xl lg:text-[clamp(34px,4.2vw,56px)] text-[#c42d43] leading-tight mb-4">
+            The Artistry of Blooms
           </h1>
-          <p className="text-espresso font-sans font-medium lg:max-w-full lg:p-12 lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent">
-            From intimate moments to grand events, Glowing Flowers brings San Francisco’s freshest, most vibrant blooms directly to your door.
+          <p className="text-espresso font-sans font-regular text-sm leading-0 tracking-tighter lg:mt-8 lg:max-w-lg lg:mx-auto lg:px-2 lg:pb-16 lg:h-auto object-contain mb-4 lg:mb-6 bg-transparent">
+            Every stem I touch carries a story of resilience, transformation, longing, celebration of
+love and joy. My floral work isn’t about perfection. It’s about feeling. I design the way an
+artist paints across a canvas, intuitively, fearlessly, and with deep respect for texture,
+shape, color and space.
+Inspired by the energy of Balinese culture and San Francisco’ weather, it’s warm, foggy,
+architectural, diversity’s , tropical, and raw creativity. My floral composition moves
+between modern sculpture and living poetry. As a florist and an artist, authenticity is the
+center of my practice. I create from instinct, cultural influence, and emotional story
+telling. Every curve, every unexpected bloom exists to create movement and evoke
+emotion. Each arrangement becomes a floating installation, a life for a moment and
+unforgettable forever.
+Flowers are temporary by nature and that impermanence is what makes them scared.
+My work honors that feeling of beauty. I want people to remember not only what they
+saw but what they felt standing in front of my design. This is more than floral design. It’s
+“LIVING ART”.
           </p>
 </div>
         </div>
@@ -190,7 +204,7 @@ export default function Hero() {
         {/* CTA */}
         <div
           ref={ctaRef}
-          className="absolute bottom-[8vh] lg:bottom-[10vh] left-1/2 -translate-x-1/2 z-30"
+          className="absolute bottom-[4vh] lg:bottom-[6vh] left-1/2 -translate-x-1/2 z-30"
         >
           <a href="#curated-picks" className="btn-primary inline-block">
             Explore the Collection

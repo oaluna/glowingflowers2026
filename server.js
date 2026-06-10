@@ -1,28 +1,27 @@
-import Stripe from 'stripe';
+import stripe from "stripe";
+('sk_test_51TgAN5AcBppNH3ZctEPNvIQj8wTMCFmEmRaphTMpexc0smQja0iWGruXq7Kjscn0waOYTOEP82hZjTs01CQJ1D5W00P6IFymoZ');
 import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-const stripe = new Stripe(process.env.VITE_STRIPE_SECRET_KEY);
-
 const app = express();
-app.use(cors());
 app.use(express.json());
 
-app.post('/create-payment-intent', async (req, res) => {
-  const { amount } = req.body;
+const YOUR_DOMAIN = 'http://localhost:4242';
 
-  const paymentIntent = await stripe.paymentIntents.create({
-    amount: Math.round(amount * 100), // Stripe expects the amount in cents
-    currency: 'usd',
-    automatic_payment_methods: {
-      enabled: true,
-    },
+app.post('/create-checkout-session', async (req, res) => {
+  const session = await stripe.checkout.sessions.create({
+    line_items: [
+      {
+        // Provide the exact Price ID (for example, price_1234) of the product you want to sell
+        price: Product.price,
+        quantity: 1,
+      },``
+    ],
+    mode: 'payment',
+    success_url: `${YOUR_DOMAIN}?success=true`,
+    cancel_url: `${YOUR_DOMAIN}?canceled=true`,
+    automatic_tax: {enabled: true},
   });
 
-  res.send({ clientSecret: paymentIntent.client_secret });
+  res.redirect(303, session.url);
 });
 
 app.listen(4242, () => console.log('Running on port 4242'));

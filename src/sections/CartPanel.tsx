@@ -1,6 +1,7 @@
-import { X, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import { Link } from "react-router-dom";
+import { useState } from 'react';
+import { X, Minus, Plus, ShoppingBag, Trash2, CreditCard, AlertCircle } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+import { useCheckout } from '@/hooks/use-checkout';
 
 export default function CartPanel() {
   const {
@@ -11,18 +12,39 @@ export default function CartPanel() {
     totalPrice,
     isCartOpen,
     setIsCartOpen,
+    clearCart,
   } = useCart();
+  const { checkout, isLoading: isCheckingOut } = useCheckout();
+  const [showConfirmClear, setShowConfirmClear] = useState(false);
 
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(price);
+  };
 
+  const handleCheckout = async () => {
+    if (items.length === 0) return;
+    await checkout(items);
+  };
+
+  const handleClearCart = () => {
+    if (showConfirmClear) {
+      clearCart();
+      setShowConfirmClear(false);
+    } else {
+      setShowConfirmClear(true);
+      setTimeout(() => setShowConfirmClear(false), 3000);
+    }
+  };
 
   return (
     <>
       {/* Backdrop */}
       <div
         className={`fixed inset-0 bg-espresso/20 backdrop-blur-sm z-50 transition-opacity duration-500 ${
-          isCartOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+          isCartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setIsCartOpen(false)}
       />
@@ -30,7 +52,7 @@ export default function CartPanel() {
       {/* Panel */}
       <div
         className={`fixed top-0 right-0 bottom-0 w-full max-w-md bg-blush-100 shadow-2xl z-50 transition-transform duration-500 ease-out ${
-          isCartOpen ? "translate-x-0" : "translate-x-full"
+          isCartOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex flex-col h-full">
@@ -38,13 +60,13 @@ export default function CartPanel() {
           <div className="flex items-center justify-between p-6 border-b border-espresso/10">
             <div className="flex items-center gap-3">
               <ShoppingBag className="w-5 h-5 text-coral" />
-              <h2 className="font-serif text-xl text-[#c42d43]">
+              <h2 className="font-serif text-xl text-espresso">
                 Your Cart ({totalItems})
               </h2>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
-              className="p-2 text-[#c42d43]/60 hover:text-coral transition-colors"
+              className="p-2 text-espresso/60 hover:text-coral transition-colors"
               aria-label="Close cart"
             >
               <X className="w-5 h-5" />
@@ -55,17 +77,14 @@ export default function CartPanel() {
           <div className="flex-1 overflow-y-auto p-6">
             {items.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center">
-                <ShoppingBag className="w-16 h-16 text-[#c42d43]/20 mb-4" />
-                <p className="font-serif text-xl text-[#c42d43] mb-2">
+                <ShoppingBag className="w-16 h-16 text-espresso/20 mb-4" />
+                <p className="font-serif text-xl text-espresso mb-2">
                   Your cart is empty
                 </p>
                 <p className="font-sans text-sm text-taupe mb-6">
                   Add some beautiful blooms to get started.
                 </p>
-                <button
-                  onClick={() => setIsCartOpen(false)}
-                  className="btn-primary"
-                >
+                <button onClick={() => setIsCartOpen(false)} className="btn-primary">
                   Continue Shopping
                 </button>
               </div>
@@ -87,32 +106,30 @@ export default function CartPanel() {
 
                     {/* Details */}
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-serif text-base text-[#c42d43] truncate">
+                      <h3 className="font-serif text-base text-espresso truncate">
                         {item.name}
                       </h3>
-                      <p className="font-sans text-sm text-taupe mb-2">
-                        ${item.price}
+                      <p className="font-sans text-sm text-coral font-medium mb-2">
+                        {formatPrice(item.price)}
                       </p>
 
                       {/* Quantity Controls */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <button
-                            onClick={() =>
-                              updateQuantity(item.id, item.quantity - 1)
-                            }
-                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-[#c42d43] hover:bg-coral hover:text-white transition-colors"
+                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-espresso hover:bg-coral hover:text-white transition-colors"
+                            aria-label="Decrease quantity"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="font-sans text-sm text-[#c42d43] w-6 text-center">
+                          <span className="font-sans text-sm text-espresso w-6 text-center">
                             {item.quantity}
                           </span>
                           <button
-                            onClick={() =>
-                              updateQuantity(item.id, item.quantity + 1)
-                            }
-                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-[#c42d43] hover:bg-coral hover:text-white transition-colors"
+                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            className="w-7 h-7 rounded-full bg-blush-100 flex items-center justify-center text-espresso hover:bg-coral hover:text-white transition-colors"
+                            aria-label="Increase quantity"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -136,20 +153,60 @@ export default function CartPanel() {
           {/* Footer */}
           {items.length > 0 && (
             <div className="p-6 border-t border-espresso/10 bg-blush-100">
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-sans text-taupe">Subtotal</span>
-                <span className="font-serif text-xl text-[#c42d43]">
-                  ${totalPrice.toFixed(2)}
-                </span>
+              {/* Order Summary */}
+              <div className="space-y-2 mb-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-sans text-sm text-taupe">Subtotal</span>
+                  <span className="font-sans text-sm text-espresso">{formatPrice(totalPrice)}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-sans text-sm text-taupe">Shipping</span>
+                  <span className="font-sans text-sm text-taupe">Calculated at checkout</span>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-espresso/10">
+                  <span className="font-sans font-medium text-espresso">Estimated Total</span>
+                  <span className="font-serif text-xl text-espresso">{formatPrice(totalPrice)}</span>
+                </div>
               </div>
-              <p className="font-sans text-xs text-taupe mb-4">
-                Shipping calculated at checkout
-              </p>
-             <Link to="/checkout" className="w-full sm:w-auto">
-              <button className="sm:w-auto py-3 btn-primary hover:bg-brandRose text-white font-sans text-sm font-semibold tracking-widest uppercase rounded-full shadow-md transition-colors duration-300">
-                Checkout securely
+
+              {/* Secure Checkout Note */}
+              <div className="flex items-center gap-2 mb-4 px-3 py-2 bg-white/50 rounded-xl">
+                <AlertCircle className="w-4 h-4 text-green-600 flex-shrink-0" />
+                <p className="font-sans text-xs text-taupe">
+                  Secure checkout powered by Stripe. Your payment information is encrypted.
+                </p>
+              </div>
+
+              {/* Checkout Button */}
+              <button
+                onClick={handleCheckout}
+                disabled={isCheckingOut}
+                className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isCheckingOut ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    Redirecting to Secure Checkout...
+                  </>
+                ) : (
+                  <>
+                    <CreditCard className="w-4 h-4" />
+                    Proceed to Secure Checkout
+                  </>
+                )}
               </button>
-            </Link>
+
+              {/* Clear Cart */}
+              <button
+                onClick={handleClearCart}
+                className={`w-full mt-3 font-sans text-sm transition-colors ${
+                  showConfirmClear
+                    ? 'text-red-500 hover:text-red-600'
+                    : 'text-taupe hover:text-coral'
+                }`}
+              >
+                {showConfirmClear ? 'Click again to confirm clear' : 'Clear Cart'}
+              </button>
             </div>
           )}
         </div>

@@ -64045,9 +64045,12 @@ Stripe.initialize(new NodePlatformFunctions());
 var stripe_esm_node_default = Stripe;
 
 // api/stripe/checkout.ts
-var stripe = new stripe_esm_node_default(env.stripeSecretKey || "", {
-  apiVersion: "2026-04-22.dahlia"
-});
+var stripe = new stripe_esm_node_default(
+  process.env.STRIPE_SECRET_KEY || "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",
+  {
+    apiVersion: "2026-04-22.dahlia"
+  }
+);
 function getShippingAddress(session) {
   const shipping = session.shipping;
   if (shipping && typeof shipping === "object") {
@@ -64055,91 +64058,95 @@ function getShippingAddress(session) {
   }
   return null;
 }
-var stripeRouter = createRouter({
-  createSession: publicQuery.input(
+function getDb2() {
+  const relations = relations_exports;
+  if (typeof relations.getDb === "function") {
+    return relations.getDb();
+  }
+  if (relations.db) {
+    return relations.db;
+  }
+  if (relations.default) {
+    return relations.default;
+  }
+  throw new Error("Database client not found");
+}
+var createSessionSchema = external_exports.object({
+  items: external_exports.array(
     external_exports.object({
-      items: external_exports.array(
-        external_exports.object({
-          name: external_exports.string(),
-          price: external_exports.number(),
-          quantity: external_exports.number(),
-          image: external_exports.string().optional()
-        })
-      ),
-      successUrl: external_exports.string(),
-      cancelUrl: external_exports.string()
+      name: external_exports.string(),
+      price: external_exports.number(),
+      quantity: external_exports.number(),
+      image: external_exports.string().optional()
     })
-  ).mutation(async ({ input }) => {
-    try {
-      const { items, successUrl, cancelUrl } = input;
-      if (!items.length) {
-        throw new Error("Cart is empty");
-      }
-      const lineItems = items.map((item) => ({
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: item.name,
-            images: item.image ? [item.image] : void 0
-          },
-          unit_amount: Math.round(item.price * 100)
-        },
-        quantity: item.quantity
-      }));
-      const session = await stripe.checkout.sessions.create({
-        payment_method_types: ["card"],
-        line_items: lineItems,
-        mode: "payment",
-        success_url: successUrl,
-        cancel_url: cancelUrl,
-        shipping_address_collection: {
-          allowed_countries: ["US", "CA", "VN", "GB", "AU", "FR", "DE", "JP"]
-        },
-        phone_number_collection: {
-          enabled: true
-        },
-        metadata: {
-          items: JSON.stringify(items.map((i) => ({ name: i.name, qty: i.quantity })))
-        }
-      });
-      const db = getDb();
-      await db.insert(orders).values({
-        stripeSessionId: session.id,
-        status: "pending",
-        totalAmount: String(items.reduce((sum, item) => sum + item.price * item.quantity, 0)),
-        items: JSON.stringify(items)
-      });
-      return { sessionId: session.id, url: session.url };
-    } catch (error48) {
-      console.error("Stripe checkout error:", error48);
-      throw new Error(
-        error48 instanceof Error ? error48.message : "Failed to create checkout session"
-      );
-    }
-  }),
-  getSession: publicQuery.input(external_exports.object({ sessionId: external_exports.string() })).query(async ({ input }) => {
-    try {
-      const session = await stripe.checkout.sessions.retrieve(input.sessionId, {
-        expand: ["line_items", "customer"]
-      });
-      if (session.payment_status === "paid") {
-        const shippingAddr = getShippingAddress(session);
-        const db = getDb();
-        await db.update(orders).set({
-          status: "completed",
-          stripePaymentIntentId: session.payment_intent,
-          customerEmail: session.customer_details?.email || null,
-          customerName: session.customer_details?.name || null,
-          shippingAddress: shippingAddr ? JSON.stringify(shippingAddr) : null
-        }).where(eq(orders.stripeSessionId, input.sessionId));
-      }
-      return session;
-    } catch (error48) {
-      console.error("Get session error:", error48);
-      throw new Error("Failed to retrieve session");
-    }
-  })
+  ),
+  successUrl: external_exports.string(),
+  cancelUrl: external_exports.string()
 });
+var getSessionSchema = external_exports.object({
+  sessionId: external_exports.string()
+});
+var stripeRouter = {
+  createSession: async (input) => {
+    const { items, successUrl, cancelUrl } = createSessionSchema.parse(input);
+    if (!items.length) {
+      throw new Error("Cart is empty");
+    }
+    const lineItems = items.map((item) => ({
+      price_data: {
+        currency: "usd",
+        product_data: {
+          name: item.name,
+          images: item.image ? [item.image] : void 0
+        },
+        unit_amount: Math.round(item.price * 100)
+      },
+      quantity: item.quantity
+    }));
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ["card"],
+      line_items: lineItems,
+      mode: "payment",
+      success_url: successUrl,
+      cancel_url: cancelUrl,
+      shipping_address_collection: {
+        allowed_countries: ["US", "CA", "VN", "GB", "AU", "FR", "DE", "JP"]
+      },
+      phone_number_collection: {
+        enabled: true
+      },
+      metadata: {
+        items: JSON.stringify(items.map((item) => ({ name: item.name, qty: item.quantity })))
+      }
+    });
+    const db = getDb2();
+    await db.insert(orders).values({
+      stripeSessionId: session.id,
+      status: "pending",
+      totalAmount: String(items.reduce((sum, item) => sum + item.price * item.quantity, 0)),
+      items: JSON.stringify(items)
+    });
+    return { sessionId: session.id, url: session.url };
+  },
+  getSession: async (input) => {
+    const { sessionId } = getSessionSchema.parse(input);
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ["line_items", "customer"]
+    });
+    if (session.payment_status === "paid") {
+      const shippingAddr = getShippingAddress(session);
+      const db = getDb2();
+      await db.update(orders).set({
+        status: "completed",
+        stripePaymentIntentId: session.payment_intent,
+        customerEmail: session.customer_details?.email || null,
+        customerName: session.customer_details?.name || null,
+        shippingAddress: shippingAddr ? JSON.stringify(shippingAddr) : null
+      }).where(eq(orders.stripeSessionId, sessionId));
+    }
+    return session;
+  }
+};
 async function handleStripeWebhook(signature, body) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
   if (!webhookSecret) {
@@ -64152,7 +64159,7 @@ async function handleStripeWebhook(signature, body) {
       case "checkout.session.completed": {
         const session = event.data.object;
         const shippingAddr = getShippingAddress(session);
-        const db = getDb();
+        const db = getDb2();
         await db.update(orders).set({
           status: "completed",
           stripePaymentIntentId: session.payment_intent,

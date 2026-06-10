@@ -82,6 +82,7 @@ function HomePage() {
   return (
     <>
       <Navigation />
+      
       <main>
         <Hero />
         <CuratedPicks />
@@ -91,8 +92,8 @@ function HomePage() {
         <SeasonalFavorites />
         <Gifting />
         <Footer />
-      <CartPanel />
       </main>
+      <CartPanel />
     </>
   );
 }

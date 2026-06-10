@@ -5,7 +5,7 @@ import superjson from "superjson";
 import type { AppRouter } from "../../api/router";
 import type { ReactNode } from "react";
 
-export const trpc = createTRPCReact<AppRouter>();
+export const trpc = createTRPCReact<AppRouter>() as any;
 
 const queryClient = new QueryClient();
 const trpcClient = trpc.createClient({

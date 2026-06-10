@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import React, { useState, useEffect, useCallback } from "react";
+import {Navigate, Link } from "react-router-dom";
+import {EmbeddedCheckoutProvider, EmbeddedCheckout} from "@stripe/react-stripe-js"
+
 import { useCart } from "@/context/CartContext";
 import { FiLock, FiCreditCard } from "react-icons/fi";
 import { loadStripe } from "@stripe/stripe-js";
@@ -22,95 +24,51 @@ const labelStyles =
 
 const CheckoutForm: React.FC<{ total: number }> = ({ total }) => {
   const stripe = useStripe();
-  const elements = useElements();
-  const navigate = useNavigate();
-  const { clearCart } = useCart();
+const fetchClientSecret = useCallback(() => {
+  return fetch("/create-checkout-session", {
+    method: "POST",
+  }).then((res) => res.json().then((data) => data.clientSecret));
+}, [])
+const options = {fetchClientSecret};
 
-  const [nameOnCard, setNameOnCard] = useState("");
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (!stripe || !elements) {
-      return; // Stripe.js has not yet loaded.
-    }
-
-    setIsProcessing(true);
-    setErrorMessage(null);
-
-    // Validate the payment form before confirming
-    const { error: submitError } = await elements.submit();
-    if (submitError) {
-      setErrorMessage(submitError.message ?? "An unexpected error occurred.");
-      setIsProcessing(false);
-      return;
-    }
-
-    const { error, paymentIntent } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: window.location.origin, // You can redirect to a custom success page here
-      },
-      redirect: "if_required", // Required for SPA functionality to avoid full page reloads if possible
-    });
-
-    if (error) {
-      setErrorMessage(error.message ?? "An unexpected error occurred.");
-      setIsProcessing(false);
-    } else if (paymentIntent?.status === "succeeded") {
-      alert(`Payment successful! Thank you for your order.`);
-      if (clearCart) clearCart();
-      navigate("/");
-    } else {
-      setErrorMessage(`Payment status: ${paymentIntent?.status ?? "unknown"}`);
-      setIsProcessing(false);
-      clearCart()
-    }
-  };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label className={labelStyles}>
-        Name on Card
-        <input
-          type="text"
-          name="nameOnCard"
-          value={nameOnCard}
-          onChange={(e) => setNameOnCard(e.target.value)}
-          required
-          placeholder="Jane Doe"
-          className={inputStyles}
-        />
-      </label>
-
-      <label className={labelStyles}>
-        Payment Details
-        <div className="mt-4">
-          <PaymentElement />
-        </div>
-      </label>
-
-      {errorMessage && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-600 text-sm font-sans rounded-lg text-center">
-          {errorMessage}
-        </div>
-      )}
-
-      <button
-        type="submit"
-        disabled={!stripe || isProcessing}
-        className="mt-10 w-full py-4 bg-brandEarth text-white font-sans text-sm font-semibold tracking-widest uppercase rounded-full hover:bg-brandRose transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {isProcessing ? "Processing..." : `Pay $${total.toFixed(2)}`}
-      </button>
-      <p className="text-center font-sans text-xs text-brandEarth/50 mt-4 tracking-wide">
-        Transactions are securely encrypted.
-      </p>
-    </form>
+   <div id="checkout">
+    <EmbeddedCheckoutProvider stripe={stripePromise} options={options}>
+      <EmbeddedCheckout />
+    </EmbeddedCheckoutProvider>
+   </div>
   );
 };
+
+const Return: React.FC = () => {
+  const [status, setStatus] = useState<"open" | "complete" |"success" | "cancel" | null>(null);
+  const [customerEmail, setCustomerEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const sessionId = urlParams.get("session_id");
+
+    fetch(`/session-status?session_id=${sessionId}`).then((res) => res.json()).then((data) => {
+      setStatus(data.status);
+      setCustomerEmail(data.customer_email);
+    });
+  }, []);
+
+  if(status === "open") {
+    return (
+      <Navigate to="/checkout" />
+    )
+  }
+  if (status === "complete") {
+    return (
+      <section id="success">
+<p>Thanks for shopping with us! A confirmation email will be sent to {customerEmail} shortly. If you have any questions, please email us at <a href="mailto:chandra@glowingflower.shop">chandra@glowingflowers.shop</a></p>
+      </section>
+    )
+  }
+}
 
 const Checkout: React.FC = () => {
   const { items, totalPrice } = useCart();
@@ -222,7 +180,10 @@ const Checkout: React.FC = () => {
             </Elements>
           ) : (
             <div className="text-center text-brandEarth/60 italic">
-              Loading payment form...
+              <form action="/create-checkout-session" method="POST">
+                <button
+                  type="submit">Checkout</button>
+                  </form>
             </div>
           )}
         </div>

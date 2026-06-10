@@ -2,6 +2,7 @@ import { drizzle } from "drizzle-orm/mysql2";
 import { createConnection } from "mysql2/promise";
 import * as schema from "./schema";
 import { env } from "../api/lib/env";
+import process from "node:process";
 
 // Product data from the JSON file
 const productsData = [
@@ -110,7 +111,7 @@ async function seed() {
     await db.insert(schema.products).values({
       name: product.name,
       description: product.description,
-      price: product.price,
+      price: String(product.price),
       category: product.category,
       imgUrl: product.imgUrl,
     });

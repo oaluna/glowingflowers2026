@@ -1,5 +1,5 @@
-import stripe from "stripe";
-('sk_test_51TgAN5AcBppNH3ZctEPNvIQj8wTMCFmEmRaphTMpexc0smQja0iWGruXq7Kjscn0waOYTOEP82hZjTs01CQJ1D5W00P6IFymoZ');
+import Stripe from "stripe";
+import Product from "./src/types";
 import express from 'express';
 const app = express();
 app.use(express.json());
@@ -7,13 +7,14 @@ app.use(express.json());
 const YOUR_DOMAIN = 'http://localhost:4242';
 
 app.post('/create-checkout-session', async (req, res) => {
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
   const session = await stripe.checkout.sessions.create({
     line_items: [
       {
         // Provide the exact Price ID (for example, price_1234) of the product you want to sell
-        price: Product.price,
+        price: 'price_H5ggYrnPI4s9A7',
         quantity: 1,
-      },``
+      },
     ],
     mode: 'payment',
     success_url: `${YOUR_DOMAIN}?success=true`,

@@ -6,8 +6,7 @@ import { eq } from "drizzle-orm";
 
 // Initialize Stripe
 const stripe = new Stripe(
-  process.env.STRIPE_SECRET_KEY ||
-    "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",
+  process.env.STRIPE_SECRET_KEY || ""
 );
 
 // Helper to get shipping address from session
